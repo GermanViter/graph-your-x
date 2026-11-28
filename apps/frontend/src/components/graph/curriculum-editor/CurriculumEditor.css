@@ -254,6 +254,7 @@
 }
 
 .pv-manual-chips button {
+    display: inline-flex;
     cursor: pointer;
     border: 0;
     background: transparent;

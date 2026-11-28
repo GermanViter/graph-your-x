@@ -25,6 +25,10 @@ export function PrereqWorkspace({ planner }: { planner: Planner }) {
                     catalog={planner.metadata}
                     status={selected ? getStatus(selected, done) : 'locked'}
                     missing={missing}
+                    statusOf={(id) => {
+                        const course = byId.get(id);
+                        return course ? getStatus(course, done) : 'locked';
+                    }}
                     unlocks={unlocks}
                     onToggleDone={toggleDone}
                     onClearProgress={clearProgress}

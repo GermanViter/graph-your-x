@@ -14,7 +14,7 @@ export function parseCourses(text: string, metadata: ReadonlyMap<string, Metadat
         depth: depths.get(id) ?? 0,
         x: 0,
         y: 0,
-        w: Math.max(120, (metadata.get(id)?.name ?? id).length * 7.4 + 28),
+        w: Math.max(120, (metadata.get(id)?.name ?? id).length * 7.4 + 44),
     }));
 
     layoutColumns(courses);

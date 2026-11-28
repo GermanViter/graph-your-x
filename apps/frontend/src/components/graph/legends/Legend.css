@@ -7,11 +7,16 @@
     color: var(--color-muted);
 }
 
-.pv-legend i {
-    display: inline-block;
-    width: 12px;
+.pv-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.pv-legend-selected {
+    width: 16px;
     height: 12px;
+    border: 2px solid var(--color-accent);
     border-radius: var(--radius-sm);
-    margin-right: var(--space-2);
-    vertical-align: -1px;
+    background: var(--color-surface);
 }

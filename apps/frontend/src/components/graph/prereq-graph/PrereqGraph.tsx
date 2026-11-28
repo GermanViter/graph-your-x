@@ -4,6 +4,7 @@ import { getStatus, graphSize } from "../../../parseCourses";
 import type { Course } from "../../../types/types";
 import { GraphEdge } from "../graph-edge/GraphEdge";
 import { GraphNode } from "../graph-node/GraphNode";
+import { Icon } from "../../icon/Icon";
 
 type Props = {
     courses: Course[];
@@ -109,13 +110,13 @@ export function PrereqGraph({ courses, byId, selectedId, chain, done, onSelect }
         <div className="pv-graph-panel">
             <div className="pv-graph-toolbar" role="group" aria-label="Graph zoom controls">
                 <button type="button" className="pv-btn alt" aria-label="Zoom out" title="Zoom out"
-                    disabled={zoom <= 0.1} onClick={() => changeZoom(Math.max(0.1, zoom / 1.25))}>−</button>
+                    disabled={zoom <= 0.1} onClick={() => changeZoom(Math.max(0.1, zoom / 1.25))}><Icon name="minus" /></button>
                 <output className="pv-graph-zoom" aria-live="polite" aria-label="Zoom level">
                     {Math.round(zoom * 1000) / 10}%
                 </output>
                 <button type="button" className="pv-btn alt" aria-label="Zoom in" title="Zoom in"
-                    disabled={zoom >= 3} onClick={() => changeZoom(Math.min(3, Math.max(0.1, zoom * 1.25)))}>+</button>
-                <button type="button" className="pv-btn alt" onClick={fitToScreen}>Fit to screen</button>
+                    disabled={zoom >= 3} onClick={() => changeZoom(Math.min(3, Math.max(0.1, zoom * 1.25)))}><Icon name="plus" /></button>
+                <button type="button" className="pv-btn alt" onClick={fitToScreen}><Icon name="fit" />Fit to screen</button>
                 <button type="button" className="pv-btn alt" onClick={() => changeZoom(1)}>Reset to 100%</button>
             </div>
         <div

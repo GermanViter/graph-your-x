@@ -1,5 +1,6 @@
 import './ProgressSummary.css';
 import type { Planner } from '../../../../hooks/usePrereqPlanner.ts';
+import { StatusDot } from '../../../../components/status-dot/StatusDot.tsx';
 
 export function ProgressSummary({ planner }: { planner: Planner }) {
     const { doneCount, courses, readyCourses, select } = planner;
@@ -30,6 +31,7 @@ export function ProgressSummary({ planner }: { planner: Planner }) {
                     <div className="progress-ready">
                         {readyCourses.map((c) => (
                             <button key={c.id} className="progress-chip" onClick={() => select(c.id)}>
+                                <StatusDot status="ready" />
                                 {c.name ?? c.id}
                             </button>
                         ))}
