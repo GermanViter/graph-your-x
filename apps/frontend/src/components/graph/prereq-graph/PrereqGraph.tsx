@@ -112,7 +112,7 @@ export function PrereqGraph({ courses, byId, selectedId, chain, done, onSelect }
                 <button type="button" className="pv-btn alt" aria-label="Zoom out" title="Zoom out"
                     disabled={zoom <= 0.1} onClick={() => changeZoom(Math.max(0.1, zoom / 1.25))}><Icon name="minus" /></button>
                 <output className="pv-graph-zoom" aria-live="polite" aria-label="Zoom level">
-                    {Math.round(zoom * 1000) / 10}%
+                    {Math.round(zoom * 100)}%
                 </output>
                 <button type="button" className="pv-btn alt" aria-label="Zoom in" title="Zoom in"
                     disabled={zoom >= 3} onClick={() => changeZoom(Math.min(3, Math.max(0.1, zoom * 1.25)))}><Icon name="plus" /></button>

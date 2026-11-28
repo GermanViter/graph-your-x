@@ -30,11 +30,11 @@ export default function Graph() {
         <PrereqPage>
             <div className="graph-top">
                 <PageHeader
-                    title="Graph viewer"
+                    title="Your learning path"
                     customAction={<button type="button" className="pv-btn" aria-haspopup="dialog"
                         onClick={() => setEditorOpen(true)}>Manage path</button>}
                 />
-                <p className="graph-save-note">Progress and courses are saved in this browser.</p>
+                <p className="graph-save-note">Progress and courses are saved in this browser</p>
             </div>
             <ProgressSummary planner={planner} />
             {planner.courses.length === 0 && <p>Open Manage path to choose a topic from the database or create your own learning path.</p>}
@@ -45,7 +45,7 @@ export default function Graph() {
                 <header className="graph-drawer-header">
                     <div>
                         <h2 id={titleId}>Manage your path</h2>
-                        <p>Select courses, add learning steps, or edit your path.</p>
+                        <p>Pick topics from the catalog, add your own steps, or edit the path as text</p>
                     </div>
                     <button type="button" className="pv-btn alt" onClick={() => dialogRef.current?.close()}>Close</button>
                 </header>

@@ -19,7 +19,7 @@ export function CourseDetails({ course, catalog, status, missing, statusOf, unlo
     if (!course) {
         return (
             <aside className="pv-side" aria-live="polite">
-                <p>Select a course on the map to see its prerequisites.</p>
+                <p className="pv-side-empty">Select a course on the map to see its prerequisites</p>
             </aside>
         );
     }
@@ -53,7 +53,7 @@ export function CourseDetails({ course, catalog, status, missing, statusOf, unlo
                     </ul>
                 </div>
             ) : (
-                <p>Nothing left to take before this one.</p>
+                <p>Nothing left to take before this one</p>
             )}
 
             {unlocks.length > 0 && (

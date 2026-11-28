@@ -37,7 +37,9 @@ export function ProgressSummary({ planner }: { planner: Planner }) {
                         ))}
                     </div>
                 ) : (
-                    <p className="progress-none">Nothing is ready yet. Mark the courses you have finished.</p>
+                    <p className="progress-none">
+                        {total === 0 ? 'Add courses to see what you can take next' : 'Nothing is ready yet. Mark the courses you have finished.'}
+                    </p>
                 )}
             </div>
         </div>
