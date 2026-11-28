@@ -1,0 +1,18 @@
+.status-dot {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 2px solid var(--color-locked-border);
+    background: var(--color-surface);
+}
+
+.status-dot.done {
+    border-color: var(--color-success);
+    background: var(--color-success);
+}
+
+.status-dot.ready {
+    border-color: var(--color-ready);
+}

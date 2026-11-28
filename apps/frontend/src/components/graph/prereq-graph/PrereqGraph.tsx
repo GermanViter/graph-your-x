@@ -1,9 +1,10 @@
 import "./PrereqGraph.css";
-import { useLayoutEffect, useRef, useState, type PointerEvent } from "react";
+import { useLayoutEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { getStatus, graphSize } from "../../../parseCourses";
 import type { Course } from "../../../types/types";
 import { GraphEdge } from "../graph-edge/GraphEdge";
 import { GraphNode } from "../graph-node/GraphNode";
+import { Icon } from "../../icon/Icon";
 
 type Props = {
     courses: Course[];
@@ -12,9 +13,10 @@ type Props = {
     chain: Set<string>; // selected course + all its prerequisites
     done: Set<string>;
     onSelect: (id: string) => void;
+    empty?: ReactNode; // shown inside the canvas when there are no courses
 };
 
-export function PrereqGraph({ courses, byId, selectedId, chain, done, onSelect }: Props) {
+export function PrereqGraph({ courses, byId, selectedId, chain, done, onSelect, empty }: Props) {
     const { width, height } = graphSize(courses);
     const hasSelection = selectedId !== null && chain.size > 0;
     const viewportRef = useRef<HTMLDivElement>(null);
@@ -108,16 +110,19 @@ export function PrereqGraph({ courses, byId, selectedId, chain, done, onSelect }
     return (
         <div className="pv-graph-panel">
             <div className="pv-graph-toolbar" role="group" aria-label="Graph zoom controls">
-                <button type="button" className="pv-btn alt" aria-label="Zoom out" title="Zoom out"
-                    disabled={zoom <= 0.1} onClick={() => changeZoom(Math.max(0.1, zoom / 1.25))}>−</button>
+                <button type="button" className="pv-btn alt icon" aria-label="Zoom out" title="Zoom out"
+                    disabled={zoom <= 0.1} onClick={() => changeZoom(Math.max(0.1, zoom / 1.25))}><Icon name="minus" /></button>
                 <output className="pv-graph-zoom" aria-live="polite" aria-label="Zoom level">
-                    {Math.round(zoom * 1000) / 10}%
+                    {Math.round(zoom * 100)}%
                 </output>
-                <button type="button" className="pv-btn alt" aria-label="Zoom in" title="Zoom in"
-                    disabled={zoom >= 3} onClick={() => changeZoom(Math.min(3, Math.max(0.1, zoom * 1.25)))}>+</button>
-                <button type="button" className="pv-btn alt" onClick={fitToScreen}>Fit to screen</button>
-                <button type="button" className="pv-btn alt" onClick={() => changeZoom(1)}>Reset to 100%</button>
+                <button type="button" className="pv-btn alt icon" aria-label="Zoom in" title="Zoom in"
+                    disabled={zoom >= 3} onClick={() => changeZoom(Math.min(3, Math.max(0.1, zoom * 1.25)))}><Icon name="plus" /></button>
+                <span className="pv-graph-toolbar-divider" aria-hidden="true" />
+                <button type="button" className="pv-btn alt" onClick={fitToScreen}><Icon name="fit" />Fit to screen</button>
+                <button type="button" className="pv-btn alt" aria-label="Reset zoom to 100%" title="Reset zoom to 100%"
+                    onClick={() => changeZoom(1)}>Reset</button>
             </div>
+        {courses.length === 0 && empty ? <div className="pv-graph-empty">{empty}</div> : (
         <div
             ref={viewportRef}
             className={`pv-graph${isPanning ? ' is-panning' : ''}`}
@@ -172,6 +177,7 @@ export function PrereqGraph({ courses, byId, selectedId, chain, done, onSelect }
                 ))}
             </svg>
         </div>
+        )}
         </div>
     );
 }

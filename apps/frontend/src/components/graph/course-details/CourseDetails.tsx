@@ -1,23 +1,25 @@
 import "./CourseDetails.css";
 import { STATUS_STYLES } from "../../../constants/constants";
 import type { Course, Status } from "../../../types/types";
+import { StatusDot } from "../../status-dot/StatusDot";
 
 type Props = {
     course: Course | null;
     catalog: Map<string, { name?: string }>;
     status: Status;
     missing: string[]; // prerequisites not yet completed
+    statusOf: (id: string) => Status;
     unlocks: Course[]; // courses that list this one as a prerequisite
     onToggleDone: (id: string) => void;
     onClearProgress: () => void;
 };
 
 /** Side panel describing the selected course. */
-export function CourseDetails({ course, catalog, status, missing, unlocks, onToggleDone, onClearProgress }: Props) {
+export function CourseDetails({ course, catalog, status, missing, statusOf, unlocks, onToggleDone, onClearProgress }: Props) {
     if (!course) {
         return (
             <aside className="pv-side" aria-live="polite">
-                <p>Select a course on the map to see its prerequisites.</p>
+                <p className="pv-side-empty">Select a course on the map to see its prerequisites</p>
             </aside>
         );
     }
@@ -28,15 +30,13 @@ export function CourseDetails({ course, catalog, status, missing, unlocks, onTog
         <aside className="pv-side" aria-live="polite">
             <h3>{course.name ?? course.id}</h3>
             {course.description && <p>{course.description}</p>}
-            {course.difficulty !== undefined && <p>{course.category} · Difficulty {course.difficulty}/5</p>}
+            {course.difficulty !== undefined && <p className="mono-meta pv-meta">{course.category} · Difficulty {course.difficulty}/5</p>}
             {Boolean(course.recommended?.length) && <p><strong>Recommended, not required:</strong> {course.recommended!.map((id) => catalog.get(id)?.name ?? id).join(', ')}</p>}
 
-            <span
-                className="pv-tag"
-                style={{ background: style.fill, color: style.text, border: `1.5px solid ${style.stroke}` }}
-            >
+            <p className="pv-status" style={{ color: style.text }}>
+                <StatusDot status={status} />
                 {style.label}
-            </span>
+            </p>
 
             {missing.length > 0 ? (
                 <div>
@@ -45,12 +45,15 @@ export function CourseDetails({ course, catalog, status, missing, unlocks, onTog
                     </p>
                     <ul>
                         {missing.map((id) => (
-                            <li key={id}>{catalog.get(id)?.name ?? id}</li>
+                            <li key={id}>
+                                <StatusDot status={statusOf(id)} />
+                                {catalog.get(id)?.name ?? id}
+                            </li>
                         ))}
                     </ul>
                 </div>
             ) : (
-                <p>Nothing left to take before this one.</p>
+                <p>Nothing left to take before this one</p>
             )}
 
             {unlocks.length > 0 && (
@@ -59,12 +62,14 @@ export function CourseDetails({ course, catalog, status, missing, unlocks, onTog
                 </p>
             )}
 
-            <button className="pv-btn" onClick={() => onToggleDone(course.id)}>
-                {status === "done" ? "Mark as not completed" : "Mark as completed"}
-            </button>
-            <button className="pv-btn alt" onClick={onClearProgress}>
-                Clear all progress
-            </button>
+            <div className="pv-side-actions">
+                <button className="pv-btn" onClick={() => onToggleDone(course.id)}>
+                    {status === "done" ? "Mark as not completed" : "Mark as completed"}
+                </button>
+                <button className="pv-btn alt" onClick={onClearProgress}>
+                    Clear all progress
+                </button>
+            </div>
         </aside>
     );
 }

@@ -1,18 +1,22 @@
 .pv-node {
     cursor: pointer;
     outline: none;
+    transition: opacity var(--motion-fast) var(--ease);
 }
 
-.pv-node rect {
-    transition: fill .15s, stroke .15s, opacity .15s;
+.pv-node rect,
+.pv-node circle {
+    transition: fill var(--motion-fast) var(--ease), stroke var(--motion-fast) var(--ease);
 }
 
 .pv-node text {
-    font: 600 13px var(--font-sans);
+    font: 500 var(--text-xs) var(--font-sans);
     pointer-events: none;
 }
 
-.pv-node:focus-visible rect {
-    stroke: var(--color-accent);
-    stroke-width: 3;
+/* Keyboard focus is a ring around the node, so it never looks like a selection */
+.pv-node:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: var(--radius-md);
 }

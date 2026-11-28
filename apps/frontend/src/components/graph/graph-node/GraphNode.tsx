@@ -14,6 +14,7 @@ type Props = {
 export function GraphNode({ course, status, isSelected, dimmed, onSelect }: Props) {
     const style = STATUS_STYLES[status];
     const select = () => onSelect(course.id);
+    const centerY = course.y + NODE_HEIGHT / 2;
 
     return (
         <g
@@ -36,12 +37,21 @@ export function GraphNode({ course, status, isSelected, dimmed, onSelect }: Prop
                 y={course.y}
                 width={course.w}
                 height={NODE_HEIGHT}
-                rx={6}
+                rx={8}
                 fill={style.fill}
                 stroke={isSelected ? SELECTED_COLOR : style.stroke}
-                strokeWidth={isSelected ? 3.5 : 1.5}
+                strokeWidth={isSelected ? 2 : 1}
             />
-            <text x={course.x + course.w / 2} y={course.y + NODE_HEIGHT / 2 + 4.5} textAnchor="middle" fill={style.text}>
+            {/* Station marker, the same one used in lists and the legend */}
+            <circle
+                cx={course.x + 16}
+                cy={centerY}
+                r={4}
+                fill={status === "done" ? style.stroke : "var(--color-surface)"}
+                stroke={style.stroke}
+                strokeWidth={2}
+            />
+            <text x={course.x + 28} y={centerY} dominantBaseline="central" fill={style.text}>
                 {course.name ?? course.id}
             </text>
         </g>

@@ -17,7 +17,7 @@ const FEATURES = [
 export function Features() {
     return (
         <section className="pv-sec" id="how">
-            <h2>Plan your term without reading a catalog.</h2>
+            <h2>Plan your term without reading a catalog</h2>
             <div className="pv-three">
                 {FEATURES.map((f) => (
                     <div key={f.title}>

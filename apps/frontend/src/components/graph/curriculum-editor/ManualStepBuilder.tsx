@@ -1,6 +1,7 @@
 import { useId, useState, type FormEvent } from 'react';
 import { parseCourses } from '../../../parseCourses.ts';
 import { validateStepName } from '../../../services/manualPath.ts';
+import { Icon } from '../../icon/Icon.tsx';
 
 type Props = { value: string; onChange: (value: string) => void };
 
@@ -72,7 +73,7 @@ export function ManualStepBuilder({ value, onChange }: Props) {
             {selected.length > 0 && <ul className="pv-manual-chips" aria-label="Chosen prerequisites">
                 {selected.map((item) => <li key={item}>
                     <span>{item}</span>
-                    <button type="button" aria-label={`Remove prerequisite ${item}`} onClick={() => setChosen(selected.filter((entry) => entry !== item))}>×</button>
+                    <button type="button" aria-label={`Remove prerequisite ${item}`} onClick={() => setChosen(selected.filter((entry) => entry !== item))}><Icon name="close" size={14} /></button>
                 </li>)}
             </ul>}
             {name.trim() && <p className="pv-manual-preview">Text preview: <code>{name.trim()}: {[...selected, ...(prerequisite.trim() ? [prerequisite.trim()] : [])].join(', ')}</code></p>}
