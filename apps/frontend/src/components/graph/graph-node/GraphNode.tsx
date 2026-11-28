@@ -37,10 +37,10 @@ export function GraphNode({ course, status, isSelected, dimmed, onSelect }: Prop
                 y={course.y}
                 width={course.w}
                 height={NODE_HEIGHT}
-                rx={6}
+                rx={8}
                 fill={style.fill}
                 stroke={isSelected ? SELECTED_COLOR : style.stroke}
-                strokeWidth={isSelected ? 3.5 : 1.5}
+                strokeWidth={isSelected ? 2 : 1}
             />
             {/* Station marker, the same one used in lists and the legend */}
             <circle

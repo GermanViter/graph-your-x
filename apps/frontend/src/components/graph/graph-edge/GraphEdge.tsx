@@ -23,7 +23,7 @@ export function GraphEdge({ from, to, highlighted, dimmed }: Props) {
             d={`M${x1},${y1} C${mid},${y1} ${mid},${y2} ${x2},${y2}`}
             style={{
                 stroke: highlighted ? SELECTED_COLOR : undefined,
-                strokeWidth: highlighted ? 2.5 : undefined,
+                strokeWidth: highlighted ? 2 : undefined,
                 opacity: dimmed ? 0.35 : 1,
             }}
         />

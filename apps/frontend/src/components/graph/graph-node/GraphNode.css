@@ -12,7 +12,9 @@
     pointer-events: none;
 }
 
-.pv-node:focus-visible rect {
-    stroke: var(--color-accent);
-    stroke-width: 3;
+/* Keyboard focus is a ring around the node, so it never looks like a selection */
+.pv-node:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: var(--radius-md);
 }

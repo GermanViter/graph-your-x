@@ -62,12 +62,14 @@ export function CourseDetails({ course, catalog, status, missing, statusOf, unlo
                 </p>
             )}
 
-            <button className="pv-btn" onClick={() => onToggleDone(course.id)}>
-                {status === "done" ? "Mark as not completed" : "Mark as completed"}
-            </button>
-            <button className="pv-btn alt" onClick={onClearProgress}>
-                Clear all progress
-            </button>
+            <div className="pv-side-actions">
+                <button className="pv-btn" onClick={() => onToggleDone(course.id)}>
+                    {status === "done" ? "Mark as not completed" : "Mark as completed"}
+                </button>
+                <button className="pv-btn alt" onClick={onClearProgress}>
+                    Clear all progress
+                </button>
+            </div>
         </aside>
     );
 }

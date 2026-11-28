@@ -61,7 +61,7 @@ export function CurriculumEditor({ value, onChange, onReset }: Props) {
                 <p>Apply changes when you finish editing. Deleting a step’s line also removes steps that depend on it. To keep a dependent step, edit its prerequisites explicitly. Catalog items remain available to add again; deleted custom steps disappear from the picker.</p>
             </details>
             <label htmlFor={`${id}-text`}><strong>Edit path text</strong></label>
-            <p id={`${id}-help`} className="pv-editor-help">Tab indents; Shift+Tab outdents. Enter keeps indentation. Press Escape then Tab to leave the editor. Apply changes when you finish; your spacing and line order are preserved.</p>
+            <p id={`${id}-help`} className="pv-editor-help"><kbd>Tab</kbd> indents; <kbd>Shift</kbd>+<kbd>Tab</kbd> outdents. <kbd>Enter</kbd> keeps indentation. Press <kbd>Esc</kbd> then <kbd>Tab</kbd> to leave the editor. Apply changes when you finish; your spacing and line order are preserved.</p>
             <PathTextEditor id={`${id}-text`} value={draft?.text ?? value} describedBy={`${id}-help`}
                 onChange={(text) => {
                     setDraft({ base: draft?.base ?? value, text });
