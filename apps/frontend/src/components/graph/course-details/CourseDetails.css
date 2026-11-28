@@ -20,6 +20,10 @@
     line-height: 1.5;
 }
 
+.pv-side .pv-side-empty {
+    color: var(--color-muted);
+}
+
 .pv-side ul {
     margin: 4px 0 0;
     padding-left: var(--space-5);

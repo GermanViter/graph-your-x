@@ -3,7 +3,7 @@ import type { Status } from '../types/types';
 // Graph layout
 export const NODE_HEIGHT = 44;
 export const ROW_PITCH = 64;
-export const COLUMN_GAP = 80;
+export const COLUMN_GAP = 64;
 export const GRAPH_PADDING = 32;
 
 // Colors and labels for each course status

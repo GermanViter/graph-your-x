@@ -10,8 +10,9 @@ export function ProgressSummary({ planner }: { planner: Planner }) {
     return (
         <div className="progress-summary">
             <div>
-                <p className="progress-label ui">
-                    {doneCount} of {total} courses completed
+                <p className="progress-label progress-count ui">
+                    <span>{doneCount} of {total} courses completed</span>
+                    <span className="mono-meta">{percent}%</span>
                 </p>
                 <div
                     className="progress-bar"

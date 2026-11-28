@@ -31,14 +31,18 @@ export default function Graph() {
             <div className="graph-top">
                 <PageHeader
                     title="Your learning path"
-                    customAction={<button type="button" className="pv-btn" aria-haspopup="dialog"
+                    customAction={<button type="button" className="pv-btn alt" aria-haspopup="dialog"
                         onClick={() => setEditorOpen(true)}>Manage path</button>}
                 />
                 <p className="graph-save-note">Progress and courses are saved in this browser</p>
             </div>
             <ProgressSummary planner={planner} />
-            {planner.courses.length === 0 && <p>Open Manage path to choose a topic from the database or create your own learning path.</p>}
-            <PrereqWorkspace planner={planner} />
+            <PrereqWorkspace planner={planner} empty={<>
+                <p className="pv-graph-empty-title">No courses on the map yet</p>
+                <p>Choose a topic from the catalog or build your own path</p>
+                <button type="button" className="pv-btn" aria-haspopup="dialog"
+                    onClick={() => setEditorOpen(true)}>Manage path</button>
+            </>} />
 
             <dialog ref={dialogRef} className="graph-editor-drawer" aria-labelledby={titleId}
                 onClose={() => setEditorOpen(false)}>

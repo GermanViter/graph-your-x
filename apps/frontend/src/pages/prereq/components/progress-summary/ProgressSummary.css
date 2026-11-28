@@ -13,9 +13,16 @@
     font-variant-numeric: tabular-nums;
 }
 
+.progress-count {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
+}
+
 .progress-bar {
-    height: 10px;
-    border-radius: var(--radius-md);
+    height: 8px;
+    border-radius: 4px;
     background: var(--color-track);
     overflow: hidden;
 }

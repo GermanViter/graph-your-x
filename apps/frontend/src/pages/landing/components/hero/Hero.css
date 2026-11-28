@@ -17,3 +17,13 @@
     font-size: var(--text-lg);
     line-height: 1.6;
 }
+
+@media (max-width: 600px) {
+    .pv-hero {
+        padding-top: var(--space-12);
+    }
+
+    .pv-hero .pv-lede {
+        font-size: var(--text-base);
+    }
+}
