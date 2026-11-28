@@ -2,9 +2,9 @@ import type { Status } from '../types/types';
 
 // Graph layout
 export const NODE_HEIGHT = 44;
-export const ROW_PITCH = 66;
-export const COLUMN_GAP = 84;
-export const GRAPH_PADDING = 28;
+export const ROW_PITCH = 64;
+export const COLUMN_GAP = 80;
+export const GRAPH_PADDING = 32;
 
 // Colors and labels for each course status
 export const STATUS_STYLES: Record<Status, { fill: string; stroke: string; text: string; label: string }> = {

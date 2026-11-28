@@ -1,9 +1,9 @@
 .progress-summary {
     display: grid;
-    grid-template-columns: 260px 1fr;
-    gap: 28px;
+    grid-template-columns: 280px 1fr;
+    gap: var(--space-8);
     align-items: start;
-    margin-bottom: var(--space-5);
+    margin-bottom: var(--space-6);
 }
 
 .progress-label {
@@ -34,7 +34,7 @@
 
 .progress-chip {
     font: 600 14px var(--font-sans);
-    padding: 6px 12px;
+    padding: var(--space-1) var(--space-3);
     border-radius: var(--radius-md);
     border: 1.5px solid var(--color-ready);
     background: var(--color-ready-bg);
