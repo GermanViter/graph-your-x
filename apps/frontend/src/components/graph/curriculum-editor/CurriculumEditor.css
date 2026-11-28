@@ -103,6 +103,10 @@
     background: var(--color-accent-soft);
 }
 
+.pv-course-option {
+    transition: background-color var(--motion-fast) var(--ease);
+}
+
 .pv-course-option:hover {
     background: var(--color-surface-muted);
 }
@@ -301,6 +305,10 @@
     font-size: var(--text-sm);
     cursor: pointer;
     white-space: nowrap;
+}
+
+.pv-editor-views button {
+    transition: background-color var(--motion-fast) var(--ease), color var(--motion-fast) var(--ease);
 }
 
 .pv-editor-views button:hover {

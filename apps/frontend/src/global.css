@@ -60,6 +60,8 @@
     --header-height: 64px;
     --content-width: 1280px;
     --motion-fast: 140ms;
+    --motion-slow: 360ms;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 *,
@@ -189,7 +191,17 @@ input[type='checkbox'] {
     color: var(--color-on-accent);
     font: 500 var(--text-sm)/1.4 var(--font-sans);
     text-decoration: none;
-    transition: background-color var(--motion-fast), border-color var(--motion-fast);
+    transition:
+        background-color var(--motion-fast) var(--ease),
+        border-color var(--motion-fast) var(--ease),
+        color var(--motion-fast) var(--ease),
+        transform var(--motion-fast) var(--ease);
+}
+
+.pv-btn:active:not(:disabled),
+.page-header-btn:active,
+.header-cta:active {
+    transform: scale(0.98);
 }
 
 .pv-btn:hover:not(:disabled),

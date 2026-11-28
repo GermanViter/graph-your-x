@@ -22,7 +22,7 @@ export function ProgressSummary({ planner }: { planner: Planner }) {
                     aria-valuemax={100}
                     aria-valuenow={percent}
                 >
-                    <span style={{ width: `${percent}%` }} />
+                    <span style={{ transform: `scaleX(${percent / 100})` }} />
                 </div>
             </div>
 

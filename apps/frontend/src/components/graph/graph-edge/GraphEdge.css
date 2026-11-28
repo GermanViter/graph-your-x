@@ -6,4 +6,5 @@
     stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
     pointer-events: none;
+    transition: stroke var(--motion-fast) var(--ease), opacity var(--motion-fast) var(--ease);
 }

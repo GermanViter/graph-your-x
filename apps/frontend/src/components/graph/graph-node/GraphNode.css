@@ -1,10 +1,12 @@
 .pv-node {
     cursor: pointer;
     outline: none;
+    transition: opacity var(--motion-fast) var(--ease);
 }
 
-.pv-node rect {
-    transition: fill .15s, stroke .15s, opacity .15s;
+.pv-node rect,
+.pv-node circle {
+    transition: fill var(--motion-fast) var(--ease), stroke var(--motion-fast) var(--ease);
 }
 
 .pv-node text {
