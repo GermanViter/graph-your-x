@@ -119,7 +119,8 @@ export function PrereqGraph({ courses, byId, selectedId, chain, done, onSelect, 
                     disabled={zoom >= 3} onClick={() => changeZoom(Math.min(3, Math.max(0.1, zoom * 1.25)))}><Icon name="plus" /></button>
                 <span className="pv-graph-toolbar-divider" aria-hidden="true" />
                 <button type="button" className="pv-btn alt" onClick={fitToScreen}><Icon name="fit" />Fit to screen</button>
-                <button type="button" className="pv-btn alt" onClick={() => changeZoom(1)}>Reset to 100%</button>
+                <button type="button" className="pv-btn alt" aria-label="Reset zoom to 100%" title="Reset zoom to 100%"
+                    onClick={() => changeZoom(1)}>Reset</button>
             </div>
         {courses.length === 0 && empty ? <div className="pv-graph-empty">{empty}</div> : (
         <div

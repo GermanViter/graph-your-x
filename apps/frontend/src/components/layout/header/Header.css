@@ -9,4 +9,4 @@
 .header-link.active { color: var(--color-text); font-weight: 500; }
 .header-cta { margin-left: var(--space-2); min-height: 36px; }
 @media (max-width: 760px) { .header { padding-inline: var(--space-4); } .header-link.section { display: none; } }
-@media (max-width: 440px) { .header-link { display: none; } .header-cta { margin-left: 0; padding-inline: var(--space-2); } .header-brand { gap: var(--space-2); } .header-brand-title { font-size: var(--text-base); } .header-logo { width: 30px; height: 30px; } }
+@media (max-width: 440px) { .header-link { display: none; } .header-cta { margin-left: 0; padding-inline: var(--space-2); } .header-brand { gap: var(--space-2); } .header-brand-title { font-size: var(--text-base); } .header-logo { width: 32px; height: 32px; } }
