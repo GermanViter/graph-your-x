@@ -17,7 +17,9 @@
     --color-surface-muted: #eef1f3;
     --color-text: #202830;
     --color-muted: #5c6670;
-    --color-border: #d4dbe0;
+    --color-subtle: #6b757e;
+    --color-border: rgb(32 40 48 / 10%);
+    --color-border-strong: rgb(32 40 48 / 16%);
     --color-control-border: #8a959f;
     --color-accent: #285875;
     --color-accent-hover: #1d435b;
@@ -30,9 +32,10 @@
     --color-success-bg: #e7f1eb;
     --color-ready: #805c1b;
     --color-ready-bg: #faf2df;
-    --color-ready-hover: #f0e3c4;
     --color-locked: #65717c;
-    --color-locked-bg: #f0f2f4;
+    --color-locked-bg: #f1f3f5;
+    --color-locked-border: #c3cad0;
+    --color-track: #e3e7ea;
     --color-danger: #a32d2d;
     --color-danger-bg: #fbeeee;
     --color-backdrop: rgb(20 30 40 / 35%);
@@ -172,13 +175,14 @@ input[type='checkbox'] {
 
 .pv-btn.alt {
     background: var(--color-surface);
-    border-color: var(--color-control-border);
+    border-color: var(--color-border-strong);
     color: var(--color-text);
+    box-shadow: 0 1px 2px rgb(20 30 40 / 5%);
 }
 
 .pv-btn.alt:hover:not(:disabled) {
     background: var(--color-surface-muted);
-    border-color: var(--color-muted);
+    border-color: var(--color-border-strong);
     color: var(--color-text);
 }
 
