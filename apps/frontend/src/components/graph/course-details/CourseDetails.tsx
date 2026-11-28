@@ -30,7 +30,7 @@ export function CourseDetails({ course, catalog, status, missing, statusOf, unlo
         <aside className="pv-side" aria-live="polite">
             <h3>{course.name ?? course.id}</h3>
             {course.description && <p>{course.description}</p>}
-            {course.difficulty !== undefined && <p>{course.category} · Difficulty {course.difficulty}/5</p>}
+            {course.difficulty !== undefined && <p className="mono-meta pv-meta">{course.category} · Difficulty {course.difficulty}/5</p>}
             {Boolean(course.recommended?.length) && <p><strong>Recommended, not required:</strong> {course.recommended!.map((id) => catalog.get(id)?.name ?? id).join(', ')}</p>}
 
             <p className="pv-status" style={{ color: style.text }}>

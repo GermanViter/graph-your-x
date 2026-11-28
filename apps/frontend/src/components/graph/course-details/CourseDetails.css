@@ -9,9 +9,8 @@
 
 .pv-side h3 {
     margin: 0;
-    font-size: 22px;
-    letter-spacing: -.02em;
-    line-height: 1.15;
+    font-size: var(--text-xl);
+    line-height: 1.25;
 }
 
 .pv-side p,
@@ -43,4 +42,15 @@
 
 .pv-status {
     font-size: var(--text-sm);
+    font-weight: 500;
+}
+
+.pv-side p.pv-meta {
+    font-size: var(--text-2xs);
+    line-height: 1.35;
+    text-transform: capitalize;
+}
+
+.pv-side strong {
+    font-weight: 500;
 }

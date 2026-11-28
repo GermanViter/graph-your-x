@@ -3,7 +3,7 @@
     gap: var(--space-5);
     flex-wrap: wrap;
     padding: var(--space-3) 0 0;
-    font: 500 14px var(--font-sans);
+    font: 400 var(--text-sm) var(--font-sans);
     color: var(--color-muted);
 }
 

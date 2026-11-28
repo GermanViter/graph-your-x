@@ -8,8 +8,9 @@
 
 .progress-label {
     margin: 0 0 8px;
-    font-weight: 700;
+    font-weight: 500;
     font-size: var(--text-base);
+    font-variant-numeric: tabular-nums;
 }
 
 .progress-bar {
@@ -36,7 +37,7 @@
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
-    font: 600 14px var(--font-sans);
+    font: 500 var(--text-sm) var(--font-sans);
     padding: var(--space-1) var(--space-3);
     border-radius: var(--radius-md);
     border: 1px solid var(--color-border-strong);

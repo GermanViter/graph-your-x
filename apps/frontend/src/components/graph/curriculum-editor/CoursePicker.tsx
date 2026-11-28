@@ -69,9 +69,9 @@ export function CoursePicker({ value, onChange }: Props) {
                                     }
                                 }} />
                             <span><strong>{course.name ?? course.id}</strong>
-                                <small>{course.id}{course.isTopic ? ' · Topic' : ''}</small>
+                                <small className="mono-meta">{course.id}{course.isTopic ? ' · Topic' : ''}</small>
                                 {course.description && <small>{course.description}</small>}
-                                {course.difficulty !== undefined && <small>{course.category} · Difficulty {course.difficulty}/5</small>}
+                                {course.difficulty !== undefined && <small className="mono-meta pv-capitalize">{course.category} · Difficulty {course.difficulty}/5</small>}
                                 {Boolean(course.recommended?.length) && <small>Recommended (optional): {course.recommended!.map((id) => courses.find((item) => item.id === id)?.name ?? id).join(', ')}</small>}
                             </span>
                         </label>

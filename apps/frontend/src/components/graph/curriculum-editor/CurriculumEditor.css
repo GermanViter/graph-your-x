@@ -41,14 +41,14 @@
 .pv-course-menu summary {
     padding: var(--space-4);
     cursor: pointer;
-    font-weight: 600;
+    font-weight: 500;
 }
 
 .pv-course-menu summary span {
     display: inline-block;
     margin-left: var(--space-2);
-    font-size: var(--text-xs);
-    font-weight: 400;
+    font: 400 var(--text-2xs) var(--font-mono);
+    color: var(--color-subtle);
 }
 
 .pv-course-controls {
@@ -112,9 +112,20 @@
     overflow-wrap: anywhere;
 }
 
+.pv-course-option strong {
+    font-weight: 500;
+}
+
 .pv-course-option small {
     display: block;
     margin-top: var(--space-1);
+    color: var(--color-muted);
+    font-size: var(--text-xs);
+}
+
+.pv-course-option small.mono-meta {
+    color: var(--color-subtle);
+    font: 400 var(--text-2xs)/1.35 var(--font-mono);
 }
 
 .pv-course-message {
@@ -171,7 +182,7 @@
 }
 
 .pv-manual-builder label {
-    font-weight: 600;
+    font-weight: 500;
 }
 
 .pv-manual-builder input {
@@ -213,7 +224,7 @@
 
 .pv-manual-guide summary {
     cursor: pointer;
-    font-weight: 600;
+    font-weight: 500;
 }
 
 .pv-manual-guide pre {
@@ -321,4 +332,7 @@
 .pv-editor textarea {
     line-height: 1.8;
     tab-size: 2;
+}
+.pv-course-option small.pv-capitalize {
+    text-transform: capitalize;
 }

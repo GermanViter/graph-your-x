@@ -25,7 +25,9 @@
 .pv-graph-zoom {
     min-width: 56px;
     text-align: center;
+    font: 400 var(--text-xs) var(--font-mono);
     font-variant-numeric: tabular-nums;
+    color: var(--color-muted);
 }
 
 .pv-graph {

@@ -35,5 +35,5 @@
 
 @media (max-width: 480px) {
     .graph-drawer-header, .graph-drawer-content { padding: var(--space-4); }
-    .graph-drawer-header h2 { font-size: 21px; }
+    .graph-drawer-header h2 { font-size: var(--text-xl); }
 }

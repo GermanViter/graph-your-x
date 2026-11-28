@@ -8,6 +8,7 @@
 
 .pv-three h3 {
     font-size: var(--text-lg);
+    font-weight: 500;
     margin: 0 0 var(--space-2);
 }
 
